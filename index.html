@@ -1,55 +1,279 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bald verfügbar</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="P&amp;F Blues Company aus Eberswalde – Blues, Rock, Soul und Funk live.">
+<title>Feel the Soul of Blues – P&amp;F Blues Company</title>
+<style>
+:root {
+  --black:#000; --dark:#0e0e0e; --panel:#262626; --mid:#3c3c3c;
+  --white:#fff; --text:#eee; --muted:#c8c8c8; --max:1200px;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:82px; }
+body { margin:0; background:var(--dark); color:var(--text); font:16px/28px "Roboto Serif", Georgia, serif; }
+a { color:inherit; }
+img { max-width:100%; }
+.site-header { position:relative; z-index:5; background:var(--black); color:var(--white); box-shadow:0 2px 5px #0005; }
+.header-inner { max-width:1400px; margin:auto; min-height:88px; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:26px; }
+.brand img { display:block; width:auto; max-width:65vw; max-height:72px; object-fit:contain; }
+.header-right { display:flex; align-items:center; justify-content:flex-end; gap:26px; }
+.main-nav { display:flex; align-items:center; gap:clamp(16px,2.2vw,32px); white-space:nowrap; }
+.main-nav a { text-decoration:none; font-size:15px; }
+.main-nav a:hover,.social-icon:hover { opacity:.72; }
+.social-links { display:flex; align-items:center; gap:18px; }
+.social-icon { display:inline-flex; align-items:center; justify-content:center; color:#fff; text-decoration:none; transition:opacity .2s; }
+.social-icon svg { width:21px; height:21px; display:block; }
+section { padding:64px 24px; }
+.section-inner { width:min(var(--max),100%); margin:0 auto; }
+h1,h2,h3 { margin-top:0; color:inherit; }
+h1 { font-size:clamp(36px,4.5vw,58px); line-height:1.12; font-weight:700; }
+h2 { margin:0 0 38px; text-align:center; font-size:32px; line-height:1.25; font-weight:700; }
+h3 { font-size:21px; line-height:1.3; margin:18px 0 10px; }
+p { margin:0 0 16px; }
+.hero { background:var(--dark); padding:56px 24px; overflow:hidden; }
+.hero-inner { max-width:1200px; margin:auto; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; }
+.hero-photo-wrap { border-radius:8px; overflow:hidden; }
+.hero-photo { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.hero-copy { padding:12px 12px 12px 0; }
+.hero-copy p { font-size:20px; line-height:1.55; }
+.about { background:var(--panel); }
+.feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px; }
+.feature img { width:100%; height:230px; object-fit:cover; border-radius:6px; display:block; }
+.feature h3 { margin-top:22px; }
+.feature p { color:var(--muted); }
+.band { background:var(--panel); text-align:center; }
+.member-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:44px 28px; align-items:start; }
+.member { grid-column:span 2; text-align:center; }
+.member-4 { grid-column:2 / span 2; }
+.member-5 { grid-column:4 / span 2; }
+.portrait { width:220px; height:220px; max-width:100%; margin:0 auto 18px; border-radius:50%; overflow:hidden; }
+.portrait img { width:100%; height:100%; display:block; object-fit:cover; }
+.member-4 .portrait,.member-5 .portrait { width:270px; height:270px; }
+.member h3 { margin:10px 0 8px; }
+.member p { max-width:360px; margin:0 auto; color:var(--muted); }
+.member strong { color:var(--white); }
+.gallery-section { background:var(--mid); }
+.gallery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.gallery-grid a { display:block; overflow:hidden; border-radius:8px; }
+.gallery-grid a:first-child { grid-column:1 / -1; }
+.gallery-grid img { width:100%; height:300px; object-fit:cover; display:block; transition:transform .35s ease; }
+.gallery-grid a:first-child img { height:440px; }
+.gallery-grid a:hover img { transform:scale(1.025); }
+.video-section { background:var(--panel); text-align:center; }
+.video-section h2 { margin-bottom:30px; }
+.video-layout { max-width:900px; margin:auto; }
+.video-frame { display:block; width:100%; aspect-ratio:16/9; border:0; }
+.video-copy { max-width:800px; margin:22px auto 0; color:var(--muted); }
+.image-banner { height:230px; background:linear-gradient(#0e0e0e33,#0e0e0e33),url("https://images.unsplash.com/photo-1707991462878-a2caac1fb69d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w0OTUyODh8MHwxfHNlYXJjaHwxOHx8Ymx1ZXMlMjBiYW5kfGVufDB8MHx8fDE3NzA5ODc4NzV8MA&ixlib=rb-4.1.0&q=85&w=1400&q=80&auto=format&fit=clip") center/cover no-repeat; }
+.dates { background:var(--mid); }
+.date-list { max-width:850px; margin:auto; font-size:16px; line-height:1.5; }
+.date-list p { padding:8px 0; margin:0; border-bottom:1px solid #ffffff24; }
+.contact { background:var(--dark); }
+.contact-inner { text-align:center; }
+.contact-inner p { margin-bottom:24px; }
+.contact-socials { display:flex; align-items:center; justify-content:center; gap:30px; }
+.contact-socials a { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.contact-socials .social-icon svg { width:24px; height:24px; }
+footer { background:var(--black); color:#fff; padding:30px 24px; }
+.footer-inner { max-width:1200px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+.footer-logo img { max-height:40px; width:auto; }
+.footer-right { display:flex; align-items:center; gap:28px; }
+.legal-links { display:flex; gap:20px; }
+.legal-links a { text-decoration:none; }
+.copyright { width:100%; text-align:center; margin:18px 0 0; color:#aaa; font-size:13px; }
+@media(max-width:900px) {
+ .header-inner { flex-wrap:wrap; justify-content:center; }
+ .header-right { flex-wrap:wrap; justify-content:center; }
+ .hero-inner { gap:30px; }
+ .member-grid { gap:40px 18px; }
+ .portrait { width:190px; height:190px; }
+ .member-4 .portrait,.member-5 .portrait { width:230px; height:230px; }
+}
+@media(max-width:650px) {
+ .header-inner { padding:12px 16px 16px; }
+ .brand img { max-height:56px; }
+ .header-right { gap:16px; }
+ .main-nav { flex-wrap:wrap; justify-content:center; gap:12px 18px; }
+ .main-nav a { font-size:14px; }
+ section { padding:48px 18px; }
+ .hero { padding:38px 18px 48px; }
+ .hero-inner { grid-template-columns:1fr; gap:25px; }
+ .hero-photo { aspect-ratio:1.2/1; }
+ .hero-copy { text-align:center; padding:0; }
+ .hero-copy p { font-size:17px; }
+ h2 { font-size:28px; margin-bottom:30px; }
+ .feature-grid { grid-template-columns:1fr; gap:32px; }
+ .feature img { height:230px; }
+ .member-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px 14px; }
+ .member,.member-4,.member-5 { grid-column:auto; }
+ .member-5 { grid-column:1 / -1; }
+ .portrait { width:min(42vw,190px); height:min(42vw,190px); }
+ .member-4 .portrait,.member-5 .portrait { width:min(48vw,220px); height:min(48vw,220px); }
+ .member p { font-size:14px; }
+ .gallery-grid { grid-template-columns:1fr; }
+ .gallery-grid a:first-child { grid-column:auto; }
+ .gallery-grid img,.gallery-grid a:first-child img { height:250px; }
+ .image-banner { height:170px; }
+ .contact-socials { gap:22px; flex-wrap:wrap; }
+ .footer-inner,.footer-right { justify-content:center; }
+ .footer-inner { text-align:center; }
+}
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #1f2937, #374151);
-      color: #f9fafb;
-      text-align: center;
-      padding: 24px;
-    }
-
-    main {
-      max-width: 640px;
-    }
-
-    .icon {
-      font-size: 3.5rem;
-      margin-bottom: 24px;
-    }
-
-    h1 {
-      font-size: clamp(1.8rem, 5vw, 3rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-
-    p {
-      font-size: 1.1rem;
-      color: #d1d5db;
-    }
-  </style>
+/* Corrected hero layout and original typography */
+.hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); }
+.hero-copy { grid-column: 1; grid-row: 1; text-align: left; }
+.hero-photo-wrap { grid-column: 2; grid-row: 1; }
+.hero-photo { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; }
+body { font-family: "Roboto Serif", Georgia, serif; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 { font-family: "Roboto Serif", Georgia, serif; font-weight: 600; }
+h2 { font-weight: 600; }
+.hero-copy p { font-weight: 400; }
+@media (max-width: 650px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-copy { grid-column: 1; grid-row: 1; text-align: left; }
+  .hero-photo-wrap { grid-column: 1; grid-row: 2; }
+  .hero-photo { aspect-ratio: 3 / 4; }
+}
+</style>
 </head>
 <body>
-  <main>
-    <div class="icon">🚧</div>
-    <h1>Hier entsteht in Kürze eine neue Webseite</h1>
-    <p>Schauen Sie bald wieder vorbei.</p>
-  </main>
+<header class="site-header" id="start">
+  <div class="header-inner">
+    <a class="brand" href="#start" aria-label="P&amp;F Blues Company Startseite"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/logo/24ad69c9-88e8-40d4-b838-e2febaf3e15b.gif" alt="P&amp;F Blues Company Logo"></a>
+    <div class="header-right">
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="#ueber-uns">Über uns</a><a href="#band">Die Band</a><a href="#media">Media</a><a href="#termine">Termine</a><a href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="social-links" aria-label="Social Media">
+<a class="social-icon" href="https://www.instagram.com/pfbluescompany/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M9.99934 3.16783C12.2246 3.16783 12.4879 3.17643 13.3668 3.21646C14.1792 3.2535 14.6205 3.38913 14.9143 3.50325C15.2767 3.63669 15.6045 3.84978 15.8736 4.1268C16.1506 4.39587 16.3637 4.72369 16.4971 5.08609C16.6112 5.37984 16.7468 5.82112 16.7839 6.63354C16.8239 7.51246 16.8325 7.77577 16.8325 10.001C16.8325 12.2262 16.8239 12.4896 16.7839 13.3685C16.7468 14.1809 16.6112 14.6222 16.4971 14.9159C16.3583 15.2752 16.1459 15.6015 15.8736 15.8739C15.6012 16.1463 15.2749 16.3587 14.9156 16.4974C14.6218 16.6116 14.1806 16.7472 13.3681 16.7842C12.4895 16.8243 12.2259 16.8329 10.0007 16.8329C7.77542 16.8329 7.51178 16.8243 6.6332 16.7842C5.82077 16.7472 5.37949 16.6116 5.08575 16.4974C4.72335 16.364 4.39552 16.1509 4.12645 15.8739C3.84943 15.6048 3.63634 15.277 3.50291 14.9146C3.38878 14.6209 3.25316 14.1796 3.21611 13.3672C3.17608 12.4882 3.16748 12.2249 3.16748 9.99969C3.16748 7.77444 3.17608 7.51113 3.21611 6.63222C3.25316 5.81979 3.38878 5.37851 3.50291 5.08477C3.63634 4.72237 3.84943 4.39455 4.12645 4.12547C4.39552 3.84845 4.72335 3.63537 5.08575 3.50193C5.37949 3.38781 5.82077 3.25218 6.6332 3.21513C7.51211 3.17511 7.77542 3.16651 10.0007 3.16651L9.99934 3.16783ZM10.0007 1.66504C7.73738 1.66504 7.45356 1.67463 6.56472 1.71532C5.67588 1.75601 5.07053 1.89792 4.54126 2.10367C3.98507 2.31304 3.48116 2.64108 3.06461 3.06495C2.64073 3.48151 2.3127 3.98541 2.10332 4.54161C1.89757 5.07088 1.75665 5.67755 1.7163 6.56441C1.67594 7.45126 1.66602 7.7364 1.66602 9.99969C1.66602 12.263 1.67561 12.5468 1.7163 13.4356C1.75698 14.3245 1.89757 14.9285 2.10332 15.4578C2.31278 16.0137 2.64081 16.5174 3.06461 16.9338C3.48102 17.3579 3.98496 17.6861 4.54126 17.8954C5.07053 18.1015 5.6772 18.2424 6.56406 18.2827C7.45091 18.3231 7.73672 18.333 10 18.333C12.2633 18.333 12.5471 18.3234 13.4359 18.2827C14.3248 18.242 14.9281 18.1015 15.4574 17.8954C16.0112 17.6814 16.5141 17.354 16.9339 16.9342C17.3537 16.5145 17.6811 16.0115 17.895 15.4578C18.1011 14.9285 18.242 14.3218 18.2824 13.435C18.3227 12.5481 18.3327 12.2623 18.3327 9.99902C18.3327 7.73574 18.3231 7.45192 18.2824 6.56308C18.2417 5.67424 18.1011 5.07088 17.895 4.54161C17.6858 3.9856 17.3579 3.48191 16.9341 3.06561C16.5176 2.6415 16.0137 2.31324 15.4574 2.10367C14.9281 1.89792 14.3215 1.757 13.4346 1.71664C12.5478 1.67629 12.2626 1.66636 9.99934 1.66636L10.0007 1.66504Z" fill="currentColor"></path><path d="M9.99935 5.72084C9.15302 5.72084 8.32569 5.9718 7.62199 6.442C6.91829 6.9122 6.36982 7.58051 6.04594 8.36242C5.72206 9.14433 5.63732 10.0047 5.80243 10.8348C5.96755 11.6649 6.3751 12.4273 6.97354 13.0258C7.57199 13.6242 8.33446 14.0318 9.16453 14.1969C9.9946 14.362 10.855 14.2773 11.6369 13.9534C12.4188 13.6295 13.0871 13.081 13.5573 12.3773C14.0275 11.6736 14.2785 10.8463 14.2785 9.99997C14.2785 9.43802 14.1679 8.88156 13.9528 8.36237C13.7378 7.84318 13.4226 7.37143 13.0253 6.97407C12.6279 6.57671 12.1561 6.26151 11.637 6.04648C11.1178 5.83145 10.5613 5.72079 9.99935 5.72084ZM9.99935 12.7786C9.44978 12.7786 8.91256 12.6157 8.45561 12.3103C7.99866 12.005 7.64251 11.5711 7.4322 11.0633C7.22189 10.5556 7.16686 9.99689 7.27408 9.45788C7.38129 8.91888 7.64594 8.42377 8.03454 8.03516C8.42314 7.64656 8.91825 7.38192 9.45726 7.2747C9.99627 7.16749 10.555 7.22252 11.0627 7.43283C11.5704 7.64314 12.0044 7.99929 12.3097 8.45623C12.615 8.91318 12.778 9.45041 12.778 9.99997C12.778 10.7369 12.4853 11.4437 11.9642 11.9648C11.4431 12.4859 10.7363 12.7786 9.99935 12.7786Z" fill="currentColor"></path><path d="M14.4479 6.55144C15.0001 6.55144 15.4478 6.10373 15.4478 5.55145C15.4478 4.99918 15.0001 4.55147 14.4479 4.55147C13.8956 4.55147 13.4479 4.99918 13.4479 5.55145C13.4479 6.10373 13.8956 6.55144 14.4479 6.55144Z" fill="currentColor"></path></svg></a>
+<a class="social-icon" href="https://www.facebook.com/bluesgotcompany/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M19.1673 9.99998C19.1673 4.93737 15.0633 0.833313 10.0007 0.833313C4.93804 0.833313 0.833984 4.93737 0.833984 9.99998C0.833984 14.5753 4.1861 18.3676 8.56836 19.0553V12.6497H6.24088V9.99998H8.56836V7.98045C8.56836 5.68305 9.93688 4.41404 12.0307 4.41404C13.0337 4.41404 14.0827 4.59308 14.0827 4.59308V6.84894H12.9268C11.7881 6.84894 11.4329 7.55554 11.4329 8.28046V9.99998H13.9753L13.5688 12.6497H11.4329V19.0553C15.8152 18.3676 19.1673 14.5753 19.1673 9.99998Z" fill="currentColor" fill-rule="evenodd"></path></svg></a>
+<a class="social-icon" href="https://www.youtube.com/@pfbluescompany" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M19.0241 7.3131C18.9691 6.57947 18.8866 6.00173 18.7674 5.57072C18.5381 4.74539 18.0062 4.21351 17.1809 3.98425C16.2363 3.72748 13.8429 3.58075 10.0005 3.58075L8.54237 3.63577C7.53363 3.63577 6.44236 3.66328 5.2502 3.72748C4.03971 3.7825 3.25106 3.86503 2.82005 3.98425C1.99472 4.21351 1.46283 4.74539 1.23358 5.57072C0.976804 6.51527 0.830078 7.99171 0.830078 10L0.8851 10.7703C0.8851 11.3206 0.912612 11.9533 0.976804 12.6869C1.03183 13.4206 1.11436 13.9983 1.23358 14.4293C1.46283 15.2547 1.99472 15.7865 2.82005 16.0158C3.7646 16.2726 6.15807 16.4193 10.0005 16.4193L11.4586 16.3643C12.4673 16.3643 13.5586 16.3368 14.7507 16.2726C15.9612 16.2175 16.7499 16.135 17.1809 16.0158C18.0062 15.7865 18.5381 15.2547 18.7674 14.4293C19.0241 13.4848 19.1709 12.0083 19.1709 10L19.1158 9.22971C19.1158 8.67948 19.0883 8.04673 19.0241 7.3131ZM12.9258 10L8.16639 12.7511V7.2489L12.9258 10Z" fill="currentColor" fill-rule="evenodd"></path></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="introduction">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Feel the Soul of Blues</h1>
+      <p>Erleben Sie die mitreißende Energie und die gefühlvollen Melodien der P&amp;F Blues Company, Ihrer Blues- Soul und Funk Band aus Eberswalde. Lassen Sie sich von unserer Musik auf eine Reise durch die Wurzeln des Blues und Soul entführen, die jeden Zuhörer mit Leidenschaft und Rhythmus in ihren Bann zieht. Seien Sie dabei, wenn wir mit unvergesslichen Live-Auftritten den Geist des Blues zum Leben erwecken.</p>
+    </div>
+    <div class="hero-photo-wrap"><img class="hero-photo" src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/24538b2e-130c-47f4-9f74-b03301ab7cee_2048x2048.webp" alt="P&amp;F Blues Company" fetchpriority="high"></div>
+  </div>
+</section>
+
+<main>
+<section class="about" id="ueber-uns">
+  <div class="section-inner">
+    <h2>Über uns</h2>
+    <div class="feature-grid">
+      <article class="feature"><img src="https://images.unsplash.com/photo-1758270704296-a59b8f4e7dda?crop=entropy&amp;ixid=M3w0OTUyODh8MHwxfHNlYXJjaHwyfHxwcm9mZXNzb3JzJTIwc3R1ZGVudHN8ZW58MHwwfHx8MTc3MDk5MzE1OHww&amp;ixlib=rb-4.1.0&amp;w=1400&amp;q=80&amp;auto=format&amp;fit=clip" alt="Professoren und Studierende im Hörsaal" loading="lazy"><h3>Die „Professoren“-Band</h3><p>Die Band wurde im Jahre 2004 von Professoren, Absolventen und Studierenden der HNE Eberswalde gegründet, und ist regelmäßig auf Hochschulfesten, in den letzten Jahren auch in Clubs und auf Festivals in Nord-Ost-Brandenburg zu erleben.</p></article>
+      <article class="feature"><img src="https://images.unsplash.com/photo-1450044804117-534ccd6e6a3a?crop=entropy&amp;ixid=M3w0OTUyODh8MHwxfHNlYXJjaHwxMDl8fHBhcnR5fGVufDB8MHx8fDE3NzA5OTMxMjd8MA&amp;ixlib=rb-4.1.0&amp;w=1400&amp;q=80&amp;auto=format&amp;fit=clip" alt="Publikum bei einem Konzert" loading="lazy"><h3>P&amp;F</h3><p>Nach den Lehrstühlen wurde die Band zunächst als „Planning &amp; Farming Blues Company“ bezeichnet. Heute ist der verkürzte Bandname P&amp;F Blues Company gebräuchlich, welchen manche auch zurecht für „Party &amp; Fun“ halten.</p></article>
+      <article class="feature"><img src="https://images.unsplash.com/photo-1602713687661-3c8d1c0666d7?crop=entropy&amp;ixid=M3w0OTUyODh8MHwxfHNlYXJjaHwzfHxCbHVlc3xlbnwwfDB8fHwxNzcwOTkzMjA4fDA&amp;ixlib=rb-4.1.0&amp;w=1400&amp;q=80&amp;auto=format&amp;fit=clip" alt="Blues-Stimmung" loading="lazy"><h3>Blues &amp; More</h3><p>Das heutige musikalische Repertoire der Band ist breit gefächert und meist gut tanzbar. Es umfasst die Musikstile Blues, Rock, Soul und Funk. Neben bekannten Songs der Blues-, Soul- und Funk-Szene spielt die Band auch eigene Lieder.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="band">
+  <div class="section-inner">
+    <h2>Die Band</h2>
+    <div class="member-grid">
+      <article class="member member-1">
+        <div class="portrait"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/f43cc00e-c265-4cb3-bb5e-401071092e6d_1040x1040.webp" alt="Jürgen" loading="lazy"></div>
+        <h3>Jürgen</h3><p><strong>Gitarre, Gesang</strong><br>begeistert mit gefühlvollen Soli und rauem Blues-Ton. Mit seinem Gitarrenspiel verleiht er den Songs Tiefe und Charakter und unterstützt den Gesang mit markanten Backing-Vocals.</p>
+      </article>
+      <article class="member member-2">
+        <div class="portrait"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/4b3668f7-4436-49c8-bdee-d9ee62acf0da_1040x1040.webp" alt="Eugen" loading="lazy"></div>
+        <h3>Eugen</h3><p><strong>Gesang, Bass, Gitarre</strong><br>ist der Hauptsänger der Band und ihre prägende Stimme. Mit ausdrucksstarkem Gesang und charismatischer Bühnenpräsenz führt er durch das Programm. Sein groovendes Bassspiel bildet das Fundament, während er an der Gitarre zusätzliche Akzente setzt.</p>
+      </article>
+      <article class="member member-3">
+        <div class="portrait"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/c00b96d8-c004-43f5-90c0-a54fed043494_1040x1040.webp" alt="Oliver" loading="lazy"></div>
+        <h3>Oliver</h3><p><strong>Saxophon</strong><br>bringt mit warmen, souligen Saxophon-Linien eine besondere Klangfarbe in die Band. Seine Improvisationen sorgen für emotionale Höhepunkte.</p>
+      </article>
+      <article class="member member-4">
+        <div class="portrait"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/5ab9a881-68f4-4a37-9e42-77fcc558857b_1040x1040.webp" alt="Volkmar" loading="lazy"></div>
+        <h3>Volkmar</h3><p><strong>Keyboard, Gesang</strong><br>sorgt mit Orgel- und Pianoklängen für Atmosphäre und harmonische Fülle. Mit seinem Gesang ergänzt er den Bandsound stimmlich und setzt zusätzliche Akzente in mehrstimmigen Passagen.</p>
+      </article>
+      <article class="member member-5">
+        <div class="portrait"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/3d806e36-5e09-4744-a2ab-91e4a9ebca85_1040x1040.webp" alt="Holger" loading="lazy"></div>
+        <h3>Holger</h3><p><strong>Schlagzeug</strong><br>liefert den treibenden Rhythmus. Mit sicherem Timing und kraftvollen Grooves hält er die Band zusammen und gibt jedem Song den passenden Puls.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section" id="media">
+  <div class="section-inner">
+    <h2>Fotos</h2>
+    <div class="gallery-grid">
+      <a href="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/2798dfbf-add0-4235-89b4-4349b2292d5c_2048x2048.webp" target="_blank" rel="noopener noreferrer"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/2798dfbf-add0-4235-89b4-4349b2292d5c_2048x2048.webp" alt="P&amp;F Blues Company – Bandfoto" loading="lazy"></a>
+      <a href="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/97d9902d-0e5a-434b-bc50-91a3d4e03813_2048x2048.webp" target="_blank" rel="noopener noreferrer"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/97d9902d-0e5a-434b-bc50-91a3d4e03813_2048x2048.webp" alt="P&amp;F Blues Company live" loading="lazy"></a>
+      <a href="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/7da3a62f-7d47-4012-98ba-db7418334bb9_2048x2048.webp" target="_blank" rel="noopener noreferrer"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/7da3a62f-7d47-4012-98ba-db7418334bb9_2048x2048.webp" alt="P&amp;F Blues Company – Musik" loading="lazy"></a>
+      <a href="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/657b0d34-57d6-4a4f-9196-f80bafa1e1d2_2048x2048.webp" target="_blank" rel="noopener noreferrer"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/657b0d34-57d6-4a4f-9196-f80bafa1e1d2_2048x2048.webp" alt="P&amp;F Blues Company – Konzert" loading="lazy"></a>
+      <a href="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/127c86ad-41f2-4a83-a38e-d4c2ec64d132_2048x2048.webp" target="_blank" rel="noopener noreferrer"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/127c86ad-41f2-4a83-a38e-d4c2ec64d132_2048x2048.webp" alt="P&amp;F Blues Company – Bandmoment" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="video-section" id="video">
+  <div class="section-inner video-layout">
+    <h2>Erlebe die Blues mit P&amp;F</h2>
+    <iframe class="video-frame" src="https://www.youtube.com/embed/K4uqicN1CO8?rel=0&amp;color=white" title="Erlebe die Blues mit P&amp;F" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+    <p class="video-copy">Tauchen Sie ein in die gefühlvollen Klänge der P&amp;F Blues Company, Eberswaldes führender Blues, Funk und Soulband. Spüren Sie den Rhythmus und die Leidenschaft in jeder Note. Perfekt für Blues-Fans und Liebhaber von Live-Musik gleichermaßen.</p>
+  </div>
+</section>
+
+<div class="image-banner" role="img" aria-label="Musikinstrumente und Blues-Stimmung"></div>
+
+<section class="dates" id="termine">
+  <div class="section-inner">
+    <h2>Termine</h2>
+    <div class="date-list">
+      <p>25 April 2026 – Perleberg, Knödelclub</p>
+      <p>01 Mai 2026 – Eberswalde, Brauerei KATI</p>
+      <p>30 Mai 2026 – Eberswalde, private Veranstaltung</p>
+      <p>13 Juni 2026 – Eberswalde, Zainhammer Mühle</p>
+      <p>04 Juli 2026 – Eberswalde, Gospelnacht</p>
+      <p>19 Juli 2026 – Oderberg, Schiffartmuseum</p>
+      <p>05 September 2026 – Joachimsthal, Heidekrug</p>
+      <p>18 September 2026 – Eberswalde, Marktplatz</p>
+      <p>26 September 2026 – Kruge, Apfelfest</p>
+      <p>05 Dezember 2026 – Eberswalde, Studiclub (mit Special Guests)</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="section-inner contact-inner">
+    <h2>Kontaktiere uns</h2>
+    <p>Du möchtest die P&amp;F Blues Company buchen oder hast eine Frage?</p>
+    <div class="contact-socials">
+      <a href="https://www.instagram.com/pfbluescompany/" target="_blank" rel="noopener noreferrer"><span class="social-icon"><svg fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M9.99934 3.16783C12.2246 3.16783 12.4879 3.17643 13.3668 3.21646C14.1792 3.2535 14.6205 3.38913 14.9143 3.50325C15.2767 3.63669 15.6045 3.84978 15.8736 4.1268C16.1506 4.39587 16.3637 4.72369 16.4971 5.08609C16.6112 5.37984 16.7468 5.82112 16.7839 6.63354C16.8239 7.51246 16.8325 7.77577 16.8325 10.001C16.8325 12.2262 16.8239 12.4896 16.7839 13.3685C16.7468 14.1809 16.6112 14.6222 16.4971 14.9159C16.3583 15.2752 16.1459 15.6015 15.8736 15.8739C15.6012 16.1463 15.2749 16.3587 14.9156 16.4974C14.6218 16.6116 14.1806 16.7472 13.3681 16.7842C12.4895 16.8243 12.2259 16.8329 10.0007 16.8329C7.77542 16.8329 7.51178 16.8243 6.6332 16.7842C5.82077 16.7472 5.37949 16.6116 5.08575 16.4974C4.72335 16.364 4.39552 16.1509 4.12645 15.8739C3.84943 15.6048 3.63634 15.277 3.50291 14.9146C3.38878 14.6209 3.25316 14.1796 3.21611 13.3672C3.17608 12.4882 3.16748 12.2249 3.16748 9.99969C3.16748 7.77444 3.17608 7.51113 3.21611 6.63222C3.25316 5.81979 3.38878 5.37851 3.50291 5.08477C3.63634 4.72237 3.84943 4.39455 4.12645 4.12547C4.39552 3.84845 4.72335 3.63537 5.08575 3.50193C5.37949 3.38781 5.82077 3.25218 6.6332 3.21513C7.51211 3.17511 7.77542 3.16651 10.0007 3.16651L9.99934 3.16783ZM10.0007 1.66504C7.73738 1.66504 7.45356 1.67463 6.56472 1.71532C5.67588 1.75601 5.07053 1.89792 4.54126 2.10367C3.98507 2.31304 3.48116 2.64108 3.06461 3.06495C2.64073 3.48151 2.3127 3.98541 2.10332 4.54161C1.89757 5.07088 1.75665 5.67755 1.7163 6.56441C1.67594 7.45126 1.66602 7.7364 1.66602 9.99969C1.66602 12.263 1.67561 12.5468 1.7163 13.4356C1.75698 14.3245 1.89757 14.9285 2.10332 15.4578C2.31278 16.0137 2.64081 16.5174 3.06461 16.9338C3.48102 17.3579 3.98496 17.6861 4.54126 17.8954C5.07053 18.1015 5.6772 18.2424 6.56406 18.2827C7.45091 18.3231 7.73672 18.333 10 18.333C12.2633 18.333 12.5471 18.3234 13.4359 18.2827C14.3248 18.242 14.9281 18.1015 15.4574 17.8954C16.0112 17.6814 16.5141 17.354 16.9339 16.9342C17.3537 16.5145 17.6811 16.0115 17.895 15.4578C18.1011 14.9285 18.242 14.3218 18.2824 13.435C18.3227 12.5481 18.3327 12.2623 18.3327 9.99902C18.3327 7.73574 18.3231 7.45192 18.2824 6.56308C18.2417 5.67424 18.1011 5.07088 17.895 4.54161C17.6858 3.9856 17.3579 3.48191 16.9341 3.06561C16.5176 2.6415 16.0137 2.31324 15.4574 2.10367C14.9281 1.89792 14.3215 1.757 13.4346 1.71664C12.5478 1.67629 12.2626 1.66636 9.99934 1.66636L10.0007 1.66504Z" fill="currentColor"></path><path d="M9.99935 5.72084C9.15302 5.72084 8.32569 5.9718 7.62199 6.442C6.91829 6.9122 6.36982 7.58051 6.04594 8.36242C5.72206 9.14433 5.63732 10.0047 5.80243 10.8348C5.96755 11.6649 6.3751 12.4273 6.97354 13.0258C7.57199 13.6242 8.33446 14.0318 9.16453 14.1969C9.9946 14.362 10.855 14.2773 11.6369 13.9534C12.4188 13.6295 13.0871 13.081 13.5573 12.3773C14.0275 11.6736 14.2785 10.8463 14.2785 9.99997C14.2785 9.43802 14.1679 8.88156 13.9528 8.36237C13.7378 7.84318 13.4226 7.37143 13.0253 6.97407C12.6279 6.57671 12.1561 6.26151 11.637 6.04648C11.1178 5.83145 10.5613 5.72079 9.99935 5.72084ZM9.99935 12.7786C9.44978 12.7786 8.91256 12.6157 8.45561 12.3103C7.99866 12.005 7.64251 11.5711 7.4322 11.0633C7.22189 10.5556 7.16686 9.99689 7.27408 9.45788C7.38129 8.91888 7.64594 8.42377 8.03454 8.03516C8.42314 7.64656 8.91825 7.38192 9.45726 7.2747C9.99627 7.16749 10.555 7.22252 11.0627 7.43283C11.5704 7.64314 12.0044 7.99929 12.3097 8.45623C12.615 8.91318 12.778 9.45041 12.778 9.99997C12.778 10.7369 12.4853 11.4437 11.9642 11.9648C11.4431 12.4859 10.7363 12.7786 9.99935 12.7786Z" fill="currentColor"></path><path d="M14.4479 6.55144C15.0001 6.55144 15.4478 6.10373 15.4478 5.55145C15.4478 4.99918 15.0001 4.55147 14.4479 4.55147C13.8956 4.55147 13.4479 4.99918 13.4479 5.55145C13.4479 6.10373 13.8956 6.55144 14.4479 6.55144Z" fill="currentColor"></path></svg></span><span>Instagram</span></a>
+      <a href="https://www.facebook.com/bluesgotcompany/" target="_blank" rel="noopener noreferrer"><span class="social-icon"><svg fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M19.1673 9.99998C19.1673 4.93737 15.0633 0.833313 10.0007 0.833313C4.93804 0.833313 0.833984 4.93737 0.833984 9.99998C0.833984 14.5753 4.1861 18.3676 8.56836 19.0553V12.6497H6.24088V9.99998H8.56836V7.98045C8.56836 5.68305 9.93688 4.41404 12.0307 4.41404C13.0337 4.41404 14.0827 4.59308 14.0827 4.59308V6.84894H12.9268C11.7881 6.84894 11.4329 7.55554 11.4329 8.28046V9.99998H13.9753L13.5688 12.6497H11.4329V19.0553C15.8152 18.3676 19.1673 14.5753 19.1673 9.99998Z" fill="currentColor" fill-rule="evenodd"></path></svg></span><span>Facebook</span></a>
+      <a href="https://www.youtube.com/@pfbluescompany" target="_blank" rel="noopener noreferrer"><span class="social-icon"><svg fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M19.0241 7.3131C18.9691 6.57947 18.8866 6.00173 18.7674 5.57072C18.5381 4.74539 18.0062 4.21351 17.1809 3.98425C16.2363 3.72748 13.8429 3.58075 10.0005 3.58075L8.54237 3.63577C7.53363 3.63577 6.44236 3.66328 5.2502 3.72748C4.03971 3.7825 3.25106 3.86503 2.82005 3.98425C1.99472 4.21351 1.46283 4.74539 1.23358 5.57072C0.976804 6.51527 0.830078 7.99171 0.830078 10L0.8851 10.7703C0.8851 11.3206 0.912612 11.9533 0.976804 12.6869C1.03183 13.4206 1.11436 13.9983 1.23358 14.4293C1.46283 15.2547 1.99472 15.7865 2.82005 16.0158C3.7646 16.2726 6.15807 16.4193 10.0005 16.4193L11.4586 16.3643C12.4673 16.3643 13.5586 16.3368 14.7507 16.2726C15.9612 16.2175 16.7499 16.135 17.1809 16.0158C18.0062 15.7865 18.5381 15.2547 18.7674 14.4293C19.0241 13.4848 19.1709 12.0083 19.1709 10L19.1158 9.22971C19.1158 8.67948 19.0883 8.04673 19.0241 7.3131ZM12.9258 10L8.16639 12.7511V7.2489L12.9258 10Z" fill="currentColor" fill-rule="evenodd"></path></svg></span><span>YouTube</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <a class="footer-logo" href="#start"><img src="https://cdn.soloist.ai/a53115a1-c875-45cc-8fde-17401a9e81b6/logo/24ad69c9-88e8-40d4-b838-e2febaf3e15b.gif" alt="P&amp;F Blues Company Logo"></a>
+    <div class="footer-right">
+      <div class="social-links" aria-label="Social Media">
+<a class="social-icon" href="https://www.instagram.com/pfbluescompany/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M9.99934 3.16783C12.2246 3.16783 12.4879 3.17643 13.3668 3.21646C14.1792 3.2535 14.6205 3.38913 14.9143 3.50325C15.2767 3.63669 15.6045 3.84978 15.8736 4.1268C16.1506 4.39587 16.3637 4.72369 16.4971 5.08609C16.6112 5.37984 16.7468 5.82112 16.7839 6.63354C16.8239 7.51246 16.8325 7.77577 16.8325 10.001C16.8325 12.2262 16.8239 12.4896 16.7839 13.3685C16.7468 14.1809 16.6112 14.6222 16.4971 14.9159C16.3583 15.2752 16.1459 15.6015 15.8736 15.8739C15.6012 16.1463 15.2749 16.3587 14.9156 16.4974C14.6218 16.6116 14.1806 16.7472 13.3681 16.7842C12.4895 16.8243 12.2259 16.8329 10.0007 16.8329C7.77542 16.8329 7.51178 16.8243 6.6332 16.7842C5.82077 16.7472 5.37949 16.6116 5.08575 16.4974C4.72335 16.364 4.39552 16.1509 4.12645 15.8739C3.84943 15.6048 3.63634 15.277 3.50291 14.9146C3.38878 14.6209 3.25316 14.1796 3.21611 13.3672C3.17608 12.4882 3.16748 12.2249 3.16748 9.99969C3.16748 7.77444 3.17608 7.51113 3.21611 6.63222C3.25316 5.81979 3.38878 5.37851 3.50291 5.08477C3.63634 4.72237 3.84943 4.39455 4.12645 4.12547C4.39552 3.84845 4.72335 3.63537 5.08575 3.50193C5.37949 3.38781 5.82077 3.25218 6.6332 3.21513C7.51211 3.17511 7.77542 3.16651 10.0007 3.16651L9.99934 3.16783ZM10.0007 1.66504C7.73738 1.66504 7.45356 1.67463 6.56472 1.71532C5.67588 1.75601 5.07053 1.89792 4.54126 2.10367C3.98507 2.31304 3.48116 2.64108 3.06461 3.06495C2.64073 3.48151 2.3127 3.98541 2.10332 4.54161C1.89757 5.07088 1.75665 5.67755 1.7163 6.56441C1.67594 7.45126 1.66602 7.7364 1.66602 9.99969C1.66602 12.263 1.67561 12.5468 1.7163 13.4356C1.75698 14.3245 1.89757 14.9285 2.10332 15.4578C2.31278 16.0137 2.64081 16.5174 3.06461 16.9338C3.48102 17.3579 3.98496 17.6861 4.54126 17.8954C5.07053 18.1015 5.6772 18.2424 6.56406 18.2827C7.45091 18.3231 7.73672 18.333 10 18.333C12.2633 18.333 12.5471 18.3234 13.4359 18.2827C14.3248 18.242 14.9281 18.1015 15.4574 17.8954C16.0112 17.6814 16.5141 17.354 16.9339 16.9342C17.3537 16.5145 17.6811 16.0115 17.895 15.4578C18.1011 14.9285 18.242 14.3218 18.2824 13.435C18.3227 12.5481 18.3327 12.2623 18.3327 9.99902C18.3327 7.73574 18.3231 7.45192 18.2824 6.56308C18.2417 5.67424 18.1011 5.07088 17.895 4.54161C17.6858 3.9856 17.3579 3.48191 16.9341 3.06561C16.5176 2.6415 16.0137 2.31324 15.4574 2.10367C14.9281 1.89792 14.3215 1.757 13.4346 1.71664C12.5478 1.67629 12.2626 1.66636 9.99934 1.66636L10.0007 1.66504Z" fill="currentColor"></path><path d="M9.99935 5.72084C9.15302 5.72084 8.32569 5.9718 7.62199 6.442C6.91829 6.9122 6.36982 7.58051 6.04594 8.36242C5.72206 9.14433 5.63732 10.0047 5.80243 10.8348C5.96755 11.6649 6.3751 12.4273 6.97354 13.0258C7.57199 13.6242 8.33446 14.0318 9.16453 14.1969C9.9946 14.362 10.855 14.2773 11.6369 13.9534C12.4188 13.6295 13.0871 13.081 13.5573 12.3773C14.0275 11.6736 14.2785 10.8463 14.2785 9.99997C14.2785 9.43802 14.1679 8.88156 13.9528 8.36237C13.7378 7.84318 13.4226 7.37143 13.0253 6.97407C12.6279 6.57671 12.1561 6.26151 11.637 6.04648C11.1178 5.83145 10.5613 5.72079 9.99935 5.72084ZM9.99935 12.7786C9.44978 12.7786 8.91256 12.6157 8.45561 12.3103C7.99866 12.005 7.64251 11.5711 7.4322 11.0633C7.22189 10.5556 7.16686 9.99689 7.27408 9.45788C7.38129 8.91888 7.64594 8.42377 8.03454 8.03516C8.42314 7.64656 8.91825 7.38192 9.45726 7.2747C9.99627 7.16749 10.555 7.22252 11.0627 7.43283C11.5704 7.64314 12.0044 7.99929 12.3097 8.45623C12.615 8.91318 12.778 9.45041 12.778 9.99997C12.778 10.7369 12.4853 11.4437 11.9642 11.9648C11.4431 12.4859 10.7363 12.7786 9.99935 12.7786Z" fill="currentColor"></path><path d="M14.4479 6.55144C15.0001 6.55144 15.4478 6.10373 15.4478 5.55145C15.4478 4.99918 15.0001 4.55147 14.4479 4.55147C13.8956 4.55147 13.4479 4.99918 13.4479 5.55145C13.4479 6.10373 13.8956 6.55144 14.4479 6.55144Z" fill="currentColor"></path></svg></a>
+<a class="social-icon" href="https://www.facebook.com/bluesgotcompany/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M19.1673 9.99998C19.1673 4.93737 15.0633 0.833313 10.0007 0.833313C4.93804 0.833313 0.833984 4.93737 0.833984 9.99998C0.833984 14.5753 4.1861 18.3676 8.56836 19.0553V12.6497H6.24088V9.99998H8.56836V7.98045C8.56836 5.68305 9.93688 4.41404 12.0307 4.41404C13.0337 4.41404 14.0827 4.59308 14.0827 4.59308V6.84894H12.9268C11.7881 6.84894 11.4329 7.55554 11.4329 8.28046V9.99998H13.9753L13.5688 12.6497H11.4329V19.0553C15.8152 18.3676 19.1673 14.5753 19.1673 9.99998Z" fill="currentColor" fill-rule="evenodd"></path></svg></a>
+<a class="social-icon" href="https://www.youtube.com/@pfbluescompany" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M19.0241 7.3131C18.9691 6.57947 18.8866 6.00173 18.7674 5.57072C18.5381 4.74539 18.0062 4.21351 17.1809 3.98425C16.2363 3.72748 13.8429 3.58075 10.0005 3.58075L8.54237 3.63577C7.53363 3.63577 6.44236 3.66328 5.2502 3.72748C4.03971 3.7825 3.25106 3.86503 2.82005 3.98425C1.99472 4.21351 1.46283 4.74539 1.23358 5.57072C0.976804 6.51527 0.830078 7.99171 0.830078 10L0.8851 10.7703C0.8851 11.3206 0.912612 11.9533 0.976804 12.6869C1.03183 13.4206 1.11436 13.9983 1.23358 14.4293C1.46283 15.2547 1.99472 15.7865 2.82005 16.0158C3.7646 16.2726 6.15807 16.4193 10.0005 16.4193L11.4586 16.3643C12.4673 16.3643 13.5586 16.3368 14.7507 16.2726C15.9612 16.2175 16.7499 16.135 17.1809 16.0158C18.0062 15.7865 18.5381 15.2547 18.7674 14.4293C19.0241 13.4848 19.1709 12.0083 19.1709 10L19.1158 9.22971C19.1158 8.67948 19.0883 8.04673 19.0241 7.3131ZM12.9258 10L8.16639 12.7511V7.2489L12.9258 10Z" fill="currentColor" fill-rule="evenodd"></path></svg></a></div>
+      <nav class="legal-links" aria-label="Rechtliche Informationen"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    </div>
+  </div>
+  <p class="copyright">&copy; 2026 P&amp;F Blues Company</p>
+</footer>
 </body>
 </html>
